@@ -2,18 +2,18 @@
 
 Sniproom is a code sharing app with a server API and a Cloudflare D1 database.
 
-## Deploy
+## Run locally
 
-GitHub Actions builds `main` on push. To deploy, create a D1 database with
-`npx wrangler d1 create sniproom` after `npx wrangler login`. Set
-`SNIPROOM_D1_NAME` and `SNIPROOM_D1_ID` to the returned database name and ID.
-Run `npm ci` and `npm run deploy` to build, apply the D1 migrations, and publish
-the Worker. The remote database starts empty. Local data stays in `.wrangler/state`.
+```sh
+npm ci
+npm run build
+npx wrangler d1 execute DB --local --config dist/server/wrangler.json --file drizzle/0000_curly_lilith.sql
+npx wrangler d1 execute DB --local --config dist/server/wrangler.json --file drizzle/0001_rare_shiver_man.sql
+npm start
+```
 
-For GitHub Actions, add `SNIPROOM_D1_NAME`, `SNIPROOM_D1_ID` and
-`CLOUDFLARE_ACCOUNT_ID` as repository variables. Add `CLOUDFLARE_API_TOKEN` as
-a repository secret with Workers Scripts and D1 edit access for that account.
-Run `gh workflow run deploy.yml --ref main` to deploy.
+Apply the SQL files once when setting up a fresh database.
+Open http://127.0.0.1:8787.
 
 A clean full-stack starter running on [vinext](https://github.com/cloudflare/vinext), with optional Cloudflare D1 and Drizzle support.
 
