@@ -182,9 +182,9 @@ export default function Home({ initialPasteId }: { initialPasteId?: string }) {
         </>}
         {view === "api" && <>
           <div className="page-heading compact-heading"><h1>API</h1></div>
-          <div className="api-content"><div className="api-intro"><span className="method-pill">BASE URL</span><code>{typeof window !== "undefined" ? window.location.origin : "https://sniproom.chatgpt.site"}/api</code></div>
-            <section className="api-block"><div><span className="method-pill method-get">GET</span><code>/pastes</code></div><p>?q=fetch&amp;limit=10</p><pre><code>curl &quot;{typeof window !== "undefined" ? window.location.origin : "https://sniproom.chatgpt.site"}/api/pastes?limit=10&quot;</code></pre></section>
-            <section className="api-block"><div><span className="method-pill method-post">POST</span><code>/pastes</code></div><pre><code>{'curl -X POST ' + '"' + (typeof window !== "undefined" ? window.location.origin : "https://sniproom.chatgpt.site") + '/api/pastes" -H "Content-Type: application/json" -d \'{"title":"Пример","content":"console.log(1)","language":"javascript"}\''}</code></pre></section>
+          <div className="api-content"><div className="api-intro"><span className="method-pill">BASE URL</span><code>{typeof window !== "undefined" ? window.location.origin : "http://localhost:8787"}/api</code></div>
+            <section className="api-block"><div><span className="method-pill method-get">GET</span><code>/pastes</code></div><p>?q=fetch&amp;limit=10</p><pre><code>curl &quot;{typeof window !== "undefined" ? window.location.origin : "http://localhost:8787"}/api/pastes?limit=10&quot;</code></pre></section>
+            <section className="api-block"><div><span className="method-pill method-post">POST</span><code>/pastes</code></div><pre><code>{'curl -X POST ' + '"' + (typeof window !== "undefined" ? window.location.origin : "http://localhost:8787") + '/api/pastes" -H "Content-Type: application/json" -d \'{"title":"Пример","content":"console.log(1)","language":"javascript"}\''}</code></pre></section>
             <section className="api-block"><div><span className="method-pill method-get">GET</span><code>/pastes/:id</code></div></section>
             <section className="api-block"><div><span className="method-pill method-delete">DELETE</span><code>/pastes/:id</code></div><p>X-Delete-Token</p></section>
             <div className="api-limit"><FiShield size={16} /> 8 запросов/ч · 200 КБ</div>
